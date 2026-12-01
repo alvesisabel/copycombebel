@@ -772,3 +772,32 @@ body,p,li,dd,label,input,select,textarea{font-family:'Space Grotesk',sans-serif}
 }
 .copiar:hover{background:var(--preto-fundo);color:var(--amarelo)}
 .copiar:active{transform:none;box-shadow:none}
+
+
+/* Aviso de cookies */
+.cookies{
+  position:fixed;left:16px;bottom:16px;z-index:1000;
+  max-width:540px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;
+  padding:16px 18px;background:var(--preto-fundo);color:var(--papel);
+  border:2px solid var(--rosa);border-radius:14px;
+  font-family:var(--corpo);font-size:.9rem;line-height:1.5;
+  box-shadow:0 10px 32px rgba(18,17,18,.4);
+}
+.cookies p{flex:1 1 240px}
+.cookies a{color:var(--amarelo);text-underline-offset:3px}
+.cookies__acoes{display:flex;gap:8px}
+.cookies__btn{
+  font:inherit;font-weight:700;padding:9px 18px;border-radius:999px;cursor:pointer;
+  border:2px solid var(--rosa);background:transparent;color:var(--papel);
+}
+.cookies__btn--sim{background:var(--rosa);color:var(--preto-fundo)}
+.cookies__btn:hover{border-color:var(--amarelo)}
+.cookies__btn:focus-visible,.cookies a:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+@media (max-width:600px){.cookies{left:12px;right:12px;bottom:12px}}
+
+/* Política de privacidade */
+.politica{max-width:760px;margin:0 auto}
+.politica h2{font-family:var(--titulo);margin:2rem 0 .5rem}
+.politica p,.politica ul{margin:0 0 1rem}
+.politica ul{list-style:disc;padding-left:1.4rem}
+.politica .cookies__btn{color:var(--preto-fundo);background:var(--amarelo);border-color:var(--preto-fundo)}
