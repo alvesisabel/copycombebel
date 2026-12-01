@@ -103,3 +103,72 @@
   function iniciar() { revelar(); cascata(); contador(); botaoCopiar(); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
+
+
+/* Aviso de cookies · Google Analytics 4 e Microsoft Clarity só carregam depois do aceite */
+(function () {
+'use strict';
+var GA = 'G-WLPM25N71Z', CLARITY = 'zmcanvffl0', CHAVE = 'cb_cookies';
+var doc = document, ativo = false;
+
+function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
+function gravar(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
+function apagar() { try { localStorage.removeItem(CHAVE); } catch (e) {} }
+
+function ativar() {
+if (ativo) return;
+ativo = true;
+var s = doc.createElement('script');
+s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+doc.head.appendChild(s);
+window.dataLayer = window.dataLayer || [];
+window.gtag = function () { window.dataLayer.push(arguments); };
+window.gtag('js', new Date());
+window.gtag('config', GA);
+
+(function (c, l, a, r, i, t, y) {
+c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+})(window, doc, 'clarity', 'script', CLARITY);
+
+/* eventos de contato */
+doc.addEventListener('click', function (e) {
+var el = e.target;
+if (!el || !el.closest) return;
+var a = el.closest('a');
+if (a) {
+var href = a.getAttribute('href') || '';
+if (href.indexOf('wa.me') > -1) window.gtag('event', 'whatsapp_click', { link_url: href });
+else if (href.indexOf('mailto:') === 0) window.gtag('event', 'email_click');
+}
+if (el.closest('.copiar')) window.gtag('event', 'email_copy');
+});
+}
+
+function banner() {
+if (doc.getElementById('cookies')) return;
+var b = doc.createElement('div');
+b.id = 'cookies'; b.className = 'cookies';
+b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Aviso de cookies');
+b.innerHTML = '<p>Uso cookies de análise (Google Analytics e Microsoft Clarity) para entender como o site é usado. Eles só são ativados se você aceitar. <a href="politica-privacidade.html">Política de privacidade</a></p>' +
+'<div class="cookies__acoes"><button type="button" class="cookies__btn cookies__btn--sim">Aceitar</button><button type="button" class="cookies__btn cookies__btn--nao">Recusar</button></div>';
+doc.body.appendChild(b);
+b.querySelector('.cookies__btn--sim').addEventListener('click', function () {
+gravar('sim'); ativar(); b.parentNode.removeChild(b);
+});
+b.querySelector('.cookies__btn--nao').addEventListener('click', function () {
+gravar('nao');
+if (ativo) { location.reload(); return; }
+b.parentNode.removeChild(b);
+});
+}
+
+function iniciar() {
+var estado = ler();
+if (estado === 'sim') ativar(); else if (!estado) banner();
+var r = doc.getElementById('cookies-reabrir');
+if (r) r.addEventListener('click', function () { apagar(); banner(); });
+}
+if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
