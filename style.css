@@ -2,6 +2,12 @@
    copy com Bebel · zine / risografia
    Cores chapadas, sombras chapadas, retícula só como textura
    ========================================================= */
+/* Fonte dos títulos: Alinsa (arquivo próprio, só um peso) */
+@font-face{
+  font-family:"Alinsa";
+  src:url("assets/fonts/alinsa.otf") format("opentype");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
 :root{
   --rosa:#FB0A8C;
   --amarelo:#F0EB1D;
@@ -10,7 +16,7 @@
   --papel:#FFF8EC;
   --suave:#FFD6EA;
 
-  --titulo:"Fraunces",Georgia,serif;
+  --titulo:"Alinsa",Georgia,serif;
   --selo:"Unbounded","Arial Black",Arial,sans-serif;
   --corpo:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 
@@ -590,8 +596,8 @@ main:focus{outline:none}
 .hero-int .btn{margin-top:28px}
 
 
-/* ---------- Tipografia: Fraunces (títulos) + Space Grotesk (texto) ---------- */
-h1,h2,h3,.display,.h3{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-optical-sizing:auto}
+/* ---------- Tipografia: Alinsa (títulos) + Space Grotesk (texto) ---------- */
+h1,h2,h3,.display,.h3{font-family:'Alinsa',Georgia,serif;font-weight:400;letter-spacing:0;line-height:1.1}
 body,p,li,dd,label,input,select,textarea{font-family:'Space Grotesk',sans-serif}
 .contato__lado p,.canais a,.canais strong{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.01em}
 .contato__lado p{font-weight:700}
