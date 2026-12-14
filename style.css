@@ -174,7 +174,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus,var(--preto-f
 }
 .hero h1{
   color:var(--amarelo);
-  font-size:clamp(2.7rem,7.4vw,6.4rem);
+  font-size:clamp(2.5rem,5.8vw,4.8rem);
   text-shadow:4px 4px 0 var(--preto);
   line-height:1.1;
   margin-bottom:32px;
@@ -810,3 +810,6 @@ body,p,li,dd,label,input,select,textarea{font-family:'Space Grotesk',sans-serif}
 
 /* Espaçamento entre letras da Alinsa (fonte dos títulos) */
 h1,h2,h3,.display,.h3,.cs-head h2,.sec--invertida .mail-grande,.cs-body h3,.faq dt,.regua strong,.politica h2{letter-spacing:.03em}
+
+/* Evita palavra solta no fim da linha nos títulos */
+h1,h2,.display{text-wrap:balance}
