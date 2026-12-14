@@ -807,3 +807,6 @@ body,p,li,dd,label,input,select,textarea{font-family:'Space Grotesk',sans-serif}
 .politica p,.politica ul{margin:0 0 1rem}
 .politica ul{list-style:disc;padding-left:1.4rem}
 .politica .cookies__btn{color:var(--preto-fundo);background:var(--amarelo);border-color:var(--preto-fundo)}
+
+/* Espaçamento entre letras da Alinsa (fonte dos títulos) */
+h1,h2,h3,.display,.h3,.cs-head h2,.sec--invertida .mail-grande,.cs-body h3,.faq dt,.regua strong,.politica h2{letter-spacing:.03em}
